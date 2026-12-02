@@ -1059,7 +1059,7 @@ function showResult() {
   element("question-view").hidden = true;
   element("result").hidden = false;
   element("final-score").textContent = points + " / 500 puntos";
-  element("final-copy").textContent = "Respondiste " + hits + " de 5 preguntas correctamente." + (isRecord ? " ¡Nuevo récord!" : "");
+  element("final-copy").textContent = (hits === 5 ? "🏆 ¡GANADOR! Respondiste las 5 preguntas correctamente." : "NO GANADOR. Respondiste " + hits + " de 5 preguntas correctamente.") + (isRecord ? " ¡Nuevo récord!" : "");
   element("wheel-caption").textContent = "Ronda completada";
   renderStatus();
   focusQuestion(element("result-title"));
