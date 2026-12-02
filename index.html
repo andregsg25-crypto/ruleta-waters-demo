@@ -1,0 +1,1050 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f8fc">
+<title>Gira y demuestra | Waters Biosciences</title>
+<meta name="description" content="Ruleta de conocimientos de citometría de flujo de Waters Biosciences.">
+<style>
+:root{color-scheme:light;--navy:#082a4c;--muted:#50667d;--blue:#0056a6;--line:#dfe8f1;--surface:#fff;--base:#f5f8fc;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--navy);background:var(--base)}
+*{box-sizing:border-box}body{margin:0;min-width:280px}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;cursor:pointer;color:inherit}button:focus-visible,a:focus-visible{outline:3px solid #0079df;outline-offset:4px}button:disabled{cursor:default}button[hidden],[hidden]{display:none!important}a{color:var(--blue)}
+header{background:#fff;border-bottom:1px solid var(--line)}.top,.wrap{width:min(1120px,calc(100% - 48px));margin:0 auto}.top{height:74px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;align-items:center;gap:10px;white-space:nowrap;line-height:1}.brand strong{font-size:27px;letter-spacing:-.07em;font-weight:800;color:#0057ae}.brand span{border-left:1px solid #c8d7e7;padding-left:11px;color:#31536f;font-size:14px;font-weight:650}.utility{display:flex;align-items:center;gap:8px}.quiet,.reset{border:1px solid #d7e3ef;background:white;border-radius:11px;padding:9px 13px;min-height:40px;font-weight:700;font-size:13px}.quiet:hover,.reset:hover{background:#ecf4ff}.quiet:disabled{color:#6c8094}.wrap{padding-top:30px;padding-bottom:25px}
+.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:29px}.eyebrow{display:flex;align-items:center;gap:8px;color:#005ab8;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;margin:0 0 8px}.eyebrow::before{content:"";width:9px;height:9px;border-radius:50%;background:#3287c4;box-shadow:0 0 0 4px #d9effb;margin-left:4px}h1,h2,p{margin-top:0}h1{margin-bottom:8px;font-size:clamp(2.4rem,5.7vw,4.35rem);font-weight:800;letter-spacing:-.075em;line-height:1.02}.hero-copy{margin:0;color:var(--muted);font-size:16px;line-height:1.5}.level{min-width:251px}.level-label{margin:0 0 6px 3px;font-size:12px;color:var(--muted);font-weight:750}.toggle{display:flex;gap:4px;background:#eaf1f9;border:1px solid #e1e9f3;padding:4px;border-radius:13px}.toggle button{flex:1;border:1px solid transparent;background:none;padding:9px 13px;border-radius:9px;font-weight:750;font-size:13px;white-space:nowrap;color:#395470}.toggle button[aria-pressed=true]{background:white;border-color:#dce8f6;color:#005ab8;box-shadow:0 2px 4px #153a5f0e}.toggle button:disabled:not([aria-pressed=true]){opacity:.56}
+.game{display:grid;grid-template-columns:1.07fr .93fr;gap:19px;align-items:stretch}.card{background:var(--surface);border:1px solid var(--line);border-radius:23px;box-shadow:0 7px 25px #112d4a08;min-width:0}.wheel-card{padding:22px 22px 18px;display:flex;flex-direction:column;align-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#eaf7ff 2%,#f4faff 51%,#fff 79%)}.wheel-stage{width:min(100%,414px);aspect-ratio:1;position:relative;margin:4px auto 10px;display:grid;place-items:center}.wheel-stage:before{content:"";position:absolute;inset:0;border-radius:50%;border:1px dashed #8ab7dc80}.wheel-rotor{border-radius:50%;width:95%;height:95%;display:block;grid-area:1/1;filter:drop-shadow(0 10px 15px #17375630);will-change:transform}.pointer{position:absolute;z-index:2;top:0;left:50%;width:31px;height:43px;background:#122d4b;clip-path:polygon(0 0,100% 0,100% 34%,50% 100%,0 34%);transform:translateX(-50%);filter:drop-shadow(0 2px 2px #0004)}.pointer:after{content:"";position:absolute;left:12px;top:7px;width:7px;height:7px;border-radius:50%;background:white}.hub{position:absolute;z-index:1;width:20%;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:#fff;border:5px solid #e3edf7;box-shadow:0 4px 14px #0b274a37;pointer-events:none}.hub b{height:48%;width:48%;position:relative}.hub i{position:absolute;width:18%;aspect-ratio:1;border-radius:50%;background:#0068cf}.hub i:nth-child(1){top:54%;left:4%;background:#345b80}.hub i:nth-child(2){top:33%;left:28%}.hub i:nth-child(3){top:64%;left:34%;background:#38a1dd}.hub i:nth-child(4){top:16%;left:56%;background:#38a1dd}.hub i:nth-child(5){top:44%;left:61%}.hub i:nth-child(6){top:2%;left:82%;background:#345b80}
+.primary{background:#005fc7;color:white;border:0;border-radius:12px;padding:12px 20px;min-height:47px;font-weight:750;box-shadow:0 4px 8px #0056b235;transition:background .15s,transform .15s}.primary:hover:not(:disabled){background:#004eaa}.primary:active:not(:disabled){transform:translateY(1px)}.primary:disabled{background:#e8eef5;color:#52677d;box-shadow:none}.spin{width:min(100%,350px);font-size:16px;min-height:52px}.wheel-caption{margin:11px 0 0;font-size:12px;color:var(--muted);text-align:center;min-height:18px}
+.panel{display:flex;flex-direction:column;padding:24px}.scorebar{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:9px}.score{background:#f2f7fc;border:1px solid #e8eff7;border-radius:12px;padding:10px 10px 9px;display:flex;flex-direction:column;align-items:center;gap:3px}.score span{color:#49617a;font-size:11px;font-weight:700}.score strong{font-size:21px;line-height:1.1;font-variant-numeric:tabular-nums}.score:first-child strong{color:#005bbd}.progress{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:0 0 20px}.progress i{height:4px;border-radius:10px;background:#e7eef6}.progress .good{background:#146eb3}.progress .bad{background:#8798aa}.progress .current{background:#1675cd}.prompt{display:flex;flex:1;flex-direction:column;min-width:0;scroll-margin-top:12px}.intro{margin:auto 0;padding:14px 0 20px}.signal{position:relative;width:60px;height:54px;border-radius:14px;background:#eaf3ff;margin-bottom:17px}.signal span{position:absolute;width:8px;height:8px;border-radius:50%;background:#307ac7}.signal span:nth-child(1){left:12px;bottom:11px;background:#345b80}.signal span:nth-child(2){left:22px;bottom:18px}.signal span:nth-child(3){left:30px;bottom:12px;background:#38a1dd}.signal span:nth-child(4){left:32px;bottom:29px}.signal span:nth-child(5){left:43px;bottom:36px;background:#38a1dd}.signal span:nth-child(6){left:43px;bottom:20px;background:#345b80}
+h2{font-size:clamp(1.42rem,2.55vw,1.95rem);line-height:1.14;letter-spacing:-.043em;margin-bottom:10px}.intro p,.result p{color:var(--muted);line-height:1.55;margin-bottom:14px}.legend{display:grid;grid-template-columns:1fr 1fr;gap:6px 13px;list-style:none;padding:0;margin:17px 0 0}.legend li{font-size:12px;display:flex;align-items:center;gap:7px;font-weight:700;color:#3c566f}.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none;background:var(--topic)}.panel-bottom{border-top:1px solid #e8eff6;padding-top:12px;margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:7px}.panel-bottom small{font-size:11px;color:var(--muted)}.reset{min-height:33px;padding:6px 10px}.reset:disabled{opacity:.6}
+.topic{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;background:#edf4fc;padding:5px 9px;border-radius:8px;color:#244663;font-size:11px;font-weight:800;margin-bottom:8px}.question{font-size:clamp(1.23rem,2vw,1.63rem);line-height:1.22;margin-bottom:12px}.choices{display:grid;gap:6px}.choice{background:#fff;border:1px solid #dbe6f1;border-radius:10px;padding:7px 9px;min-height:41px;text-align:left;font-size:13px;font-weight:650;line-height:1.24;display:flex;align-items:center;gap:8px}.choice:hover:not(:disabled){border-color:#478acf;background:#f0f7ff}.letter{display:grid;place-items:center;width:25px;height:25px;border-radius:7px;background:#edf3fa;color:#325676;flex:none;font-size:12px;font-weight:800}.choice.good{background:#e9f5ff;border-color:#78b5e2;color:#094474}.choice.good .letter{background:#cbe8fa;color:#094474}.choice.bad{background:#f0f3f7;border-color:#a4b3c3;color:#394e64}.choice.bad .letter{background:#dce4ec;color:#394e64}.feedback{background:#f0f6fd;border-radius:11px;margin:9px 0;padding:8px 10px;font-size:12px;line-height:1.38}.feedback strong{display:block;margin-bottom:2px}.feedback.good strong{color:#0056a6}.feedback.bad strong{color:#394e64}.next{align-self:flex-start;margin:0 0 10px;min-height:37px;font-size:13px;padding:8px 13px}.result{margin:auto 0;padding:13px 0 21px}.result b{display:block;margin:5px 0 7px;color:#005ab8;font-size:clamp(2rem,4.5vw,3.2rem);letter-spacing:-.06em;line-height:1}.result .primary{margin-top:5px}
+footer{margin:13px 0 0;display:flex;align-items:center;justify-content:space-between;gap:10px;color:#526b81;font-size:11px}.text-link{border:0;background:none;color:#005cb8;padding:8px 0;font-size:12px;font-weight:750;text-decoration:underline;text-underline-offset:3px}dialog{width:min(460px,calc(100% - 28px));border:1px solid var(--line);border-radius:19px;padding:24px;color:var(--navy);background:white;box-shadow:0 12px 65px #102d5260}dialog::backdrop{background:#122a4a77}dialog h2{font-size:24px}dialog p,dialog li{line-height:1.55;font-size:14px}dialog ol,dialog ul{padding-left:22px}dialog a{font-weight:650}dialog .primary{font-size:13px;margin-top:7px}dialog .quiet{margin-left:6px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@media(max-width:740px){.top,.wrap{width:calc(100% - 28px)}.top{height:60px}.wrap{padding-top:22px}.hero{align-items:flex-start;flex-direction:column;gap:13px;margin-bottom:16px}.hero-copy{font-size:14px}.game{grid-template-columns:1fr;gap:10px}.wheel-card{padding:11px 12px 10px}.wheel-stage{width:min(86%,350px);margin:5px auto 6px}.wheel-caption{margin-top:7px}.panel{padding:16px}.progress{margin-bottom:12px}.intro{padding:7px 0 13px}.signal{display:none}.legend{margin:10px 0 0}.spin{min-height:45px}.quiet{padding:7px 9px;min-height:35px}.level{min-width:0}.toggle button{padding:7px 10px}.brand strong{font-size:24px}.brand span{font-size:12px}.wrap{padding-bottom:14px}}@media(max-width:360px){#fullscreen{display:none}.top,.wrap{width:calc(100% - 20px)}.panel{padding:12px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+.bank-total{align-self:flex-end;display:flex;flex-direction:column;align-items:center;min-width:190px;padding:11px 18px;border:1px solid #dce7f2;background:#f6faff;border-radius:17px;color:#193b61}
+.bank-total strong{font-size:31px;line-height:1.05;letter-spacing:-.04em;color:#0056a6}
+.bank-total span{font-size:12px;font-weight:750;letter-spacing:.025em;margin-top:3px}
+@media(max-width:740px){.bank-total{align-self:flex-start;min-width:0;flex-direction:row;gap:10px;padding:8px 12px;border-radius:12px}.bank-total strong{font-size:22px}.bank-total span{margin:0}}
+</style>
+</head>
+<body>
+<header><div class="top">
+<div class="brand" aria-label="Waters Biosciences"><strong>Waters</strong><span>Biosciences</span></div>
+<div class="utility"><button class="quiet" id="help" type="button">Cómo jugar</button><button class="quiet" id="fullscreen" type="button" aria-label="Activar pantalla completa" hidden>⛶</button></div>
+</div></header>
+<main class="wrap">
+<section class="hero" aria-labelledby="title">
+<div><p class="eyebrow">Desafío de citometría de flujo</p><h1 id="title">Gira y demuestra</h1><p class="hero-copy">La ruleta elige el tema. Tú eliges la respuesta.</p></div>
+<div class="bank-total"><strong>78</strong><span>preguntas disponibles</span></div>
+</section>
+<section class="game" aria-label="Juego">
+<div class="card wheel-card">
+<div class="wheel-stage" aria-hidden="true">
+<canvas id="wheel" width="960" height="960" class="wheel-rotor"></canvas>
+<div class="pointer"></div><div class="hub"><b><i></i><i></i><i></i><i></i><i></i><i></i></b></div>
+</div>
+<button id="spin" class="primary spin" type="button">Girar la ruleta</button>
+<p id="wheel-caption" class="wheel-caption" aria-live="polite">6 categorías · 5 preguntas por ronda</p>
+</div>
+<div class="card panel">
+<div class="scorebar" aria-label="Marcador">
+<div class="score"><span>Puntos</span><strong id="points">0</strong></div>
+<div class="score"><span>Pregunta</span><strong id="round-progress">0 / 5</strong></div>
+<div class="score"><span>Récord</span><strong id="best">0</strong></div>
+</div>
+<div class="progress" id="progress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="prompt" id="prompt">
+<section id="intro" class="intro">
+<div class="signal" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<h2>¿Listo para el desafío?</h2><p>Gira para jugar. Cada acierto vale 100 puntos.</p>
+<ul class="legend" id="legend" aria-label="Categorías"></ul>
+</section>
+<section id="question-view" hidden>
+<div class="topic" id="topic"></div><h2 id="question" class="question" tabindex="-1"></h2>
+<div id="choices" class="choices" aria-label="Opciones de respuesta"></div>
+<div id="feedback" class="feedback" role="status" hidden><strong id="feedback-title"></strong><span id="feedback-text"></span></div>
+<button class="primary next" id="next" type="button" hidden>Siguiente giro</button>
+</section>
+<section id="result" class="result" aria-labelledby="result-title" hidden>
+<h2 id="result-title" tabindex="-1">Ronda completada</h2><b id="final-score"></b><p id="final-copy"></p>
+<button class="primary" id="play-again" type="button">Jugar otra ronda</button>
+</section>
+</div>
+<div class="panel-bottom"><small id="mode">78 preguntas · 6 categorías</small><button class="reset" id="reset" type="button" disabled>Reiniciar ronda</button></div>
+</div>
+</section>
+<footer><span>Waters Biosciences · Citometría de flujo</span><button id="references" class="text-link" type="button">Fuentes técnicas</button></footer>
+</main>
+<dialog id="help-dialog" aria-labelledby="help-title"><form method="dialog">
+<h2 id="help-title">Cómo jugar</h2>
+<ol><li>Gira la ruleta para obtener una de las seis categorías.</li><li>Lee la pregunta y elige una de las cuatro opciones.</li><li>Revisa la respuesta correcta y sigue hasta completar cinco preguntas.</li></ol>
+<p>El banco incluye 78 preguntas obtenidas del Excel, con opciones en orden aleatorio. Las preguntas no se repiten hasta recorrer las disponibles de cada categoría durante la sesión. Cada acierto suma 100 puntos; el récord queda guardado en este navegador.</p>
+<button class="primary" value="close">Volver al juego</button>
+</form></dialog>
+<dialog id="reset-dialog" aria-labelledby="reset-title"><form method="dialog">
+<h2 id="reset-title">¿Reiniciar la ronda?</h2><p>Volverás a la primera pregunta con 0 puntos.</p>
+<button class="primary" value="reset">Reiniciar</button><button class="quiet" value="cancel" autofocus>Cancelar</button>
+</form></dialog>
+<dialog id="references-dialog" aria-labelledby="references-title"><form method="dialog">
+<h2 id="references-title">Fuentes técnicas</h2><ul>
+<li><a href="https://www.bdbiosciences.com/en-ie/products/instruments/flow-cytometers" target="_blank" rel="noopener noreferrer">Fundamentos de citometría de flujo</a></li>
+<li><a href="https://www.bdbiosciences.com/en-us/learn/science-thought-leadership/blogs/flow-cytometry-data-quick-tips" target="_blank" rel="noopener noreferrer">Controles en citometría</a></li>
+<li><a href="https://www.bdbiosciences.com/en-us/resources/panel-design" target="_blank" rel="noopener noreferrer">Diseño de paneles</a></li>
+<li><a href="https://www.bdbiosciences.com/content/dam/bdb/marketing-documents/discover-learn/applications-and-techniques/spectral-flow-cytometry/Ref-Control-Checklist.pdf" target="_blank" rel="noopener noreferrer">Controles de referencia para compensación y unmixing</a></li>
+<li><a href="https://www.bdbiosciences.com/en-us/products/instruments/flow-cytometers/facsdiscover" target="_blank" rel="noopener noreferrer">Plataforma BD FACSDiscover™</a></li>
+<li><a href="https://ir.waters.com/News--Events/newsroom/news-details/2026/Waters-Sets-Benchmark-for-Standardized-Spectral-Flow-Cytometry-with-Commercial-Launch-of-BD-FACSDiscover-A7-Cell-Analyzer/default.aspx" target="_blank" rel="noopener noreferrer">Waters · BD FACSDiscover™ A7</a></li>
+</ul><button class="primary" value="close">Volver al juego</button>
+</form></dialog>
+<script>
+"use strict";
+const topics = [
+  {
+    "name": "Fundamentos",
+    "lines": [
+      "Fundamentos"
+    ],
+    "color": "#082a4c",
+    "dark": "#061e38",
+    "questions": [
+      [
+        "¿Con qué característica celular suele correlacionarse FSC?",
+        "Tamaño celular relativo",
+        "Complejidad interna o granularidad",
+        "Fluorescencia propia de la célula",
+        "Cantidad de anticuerpo unido",
+        "FSC mide dispersión frontal. Se usa como aproximación al tamaño relativo y también depende de las propiedades ópticas de la partícula."
+      ],
+      [
+        "¿Qué señal suele asociarse con la complejidad interna o granularidad celular?",
+        "SSC",
+        "FSC",
+        "Fluorescencia FITC",
+        "El parámetro de tiempo",
+        "SSC mide dispersión lateral y suele aumentar con la complejidad interna o granularidad."
+      ],
+      [
+        "Dos poblaciones tienen FSC parecido y SSC distinto. ¿Qué interpretación está mejor respaldada?",
+        "Difieren en la dispersión lateral, compatible con distinta complejidad interna",
+        "Tienen exactamente el mismo diámetro",
+        "La de mayor SSC expresa más CD45",
+        "El equipo tiene mal calibrado el voltaje de FSC",
+        "SSC describe dispersión lateral. Para identificar un linaje o determinar el tamaño absoluto se necesitan datos adicionales."
+      ],
+      [
+        "¿Por qué una intensidad FSC concreta no equivale directamente a un diámetro en micrómetros?",
+        "FSC también depende del índice de refracción y de cómo recoge la luz el equipo",
+        "FSC depende principalmente de los fluorocromos del panel",
+        "FSC mide solo la granularidad del núcleo",
+        "FSC expresa directamente el volumen en picolitros",
+        "El tamaño influye en FSC junto con las propiedades ópticas de la partícula y la geometría de detección."
+      ],
+      [
+        "¿Cuál es la función principal del láser en un citómetro de flujo?",
+        "Excitar fluorocromos y generar señales ópticas",
+        "Separar células por tamaño",
+        "Contar células automáticamente",
+        "Fijar las células para análisis",
+        ""
+      ],
+      [
+        "¿Qué parámetro se relaciona principalmente con el tamaño celular?",
+        "FSC-A",
+        "SSC-A",
+        "FITC",
+        "APC",
+        ""
+      ],
+      [
+        "¿Qué parámetro aporta información sobre la complejidad o granularidad celular?",
+        "SSC",
+        "FSC",
+        "PE",
+        "BV421",
+        ""
+      ],
+      [
+        "¿Qué ocurre durante la focalización hidrodinámica?",
+        "Las células se alinean en fila para pasar individualmente por el láser",
+        "Las células se tiñen automáticamente",
+        "Se eliminan los dobles eventos",
+        "Se amplifica la fluorescencia",
+        ""
+      ],
+      [
+        "¿Cuál de los siguientes es un fluorocromo?",
+        "PE",
+        "CD3",
+        "FSC",
+        "PMT",
+        ""
+      ],
+      [
+        "¿Qué detectan los fotomultiplicadores (PMT)?",
+        "Señales lumínicas generadas por fluorescencia y dispersión",
+        "ADN celular",
+        "Anticuerpos no unidos",
+        "Complejos inmunes",
+        ""
+      ],
+      [
+        "¿Qué representa un evento en citometría?",
+        "Una partícula detectada individualmente",
+        "Una muestra completa",
+        "Una adquisición diaria",
+        "Un fluorocromo excitado",
+        ""
+      ],
+      [
+        "¿Qué característica distingue a la citometría de flujo de otras técnicas?",
+        "Permite analizar miles de células individualmente por segundo",
+        "Necesita cultivo celular previo",
+        "Solo analiza células fijadas",
+        "Solo mide proteínas intracelulares",
+        ""
+      ],
+      [
+        "¿Qué significa que un fluorocromo tenga un pico de emisión de 578 nm?",
+        "Longitud de onda donde emite máxima fluorescencia",
+        "Longitud de onda donde absorbe mejor",
+        "Tamaño molecular",
+        "Intensidad de láser requerida",
+        ""
+      ],
+      [
+        "¿Qué componente separa diferentes longitudes de onda hacia detectores específicos?",
+        "Espejos dicroicos y filtros ópticos",
+        "Tubo de muestra",
+        "Fluido sheath",
+        "Cámara de adquisición",
+        ""
+      ]
+    ]
+  },
+  {
+    "name": "Controles",
+    "lines": [
+      "Controles"
+    ],
+    "color": "#0056a6",
+    "dark": "#004486",
+    "questions": [
+      [
+        "Necesitas posicionar el gate de un marcador tenue. ¿Qué control definirá mejor su fondo dentro del panel?",
+        "Un FMO que omite ese marcador",
+        "Una muestra sin teñir",
+        "Un control monocolor del marcador",
+        "Una muestra completamente teñida",
+        "El FMO incluye todos los fluorocromos del panel excepto el marcador evaluado. Muestra cuánto se extiende la población negativa en ese canal."
+      ],
+      [
+        "¿Qué te permite estimar una muestra de células sin teñir?",
+        "La autofluorescencia basal de las células",
+        "La contribución de cada fluorocromo a otros canales",
+        "El límite de positividad de cada marcador dentro del panel completo",
+        "La concentración óptima de cada anticuerpo",
+        "Una muestra sin teñir muestra la fluorescencia intrínseca de las células en las condiciones de adquisición."
+      ],
+      [
+        "Un fluorocromo tándem cambia de lote. ¿Qué control conviene revisar primero?",
+        "La referencia monocolor preparada con el mismo conjugado y lote",
+        "El FMO del marcador más brillante",
+        "La referencia monocolor del donador aislado",
+        "La referencia del lote anterior adquirida con mayor ganancia",
+        "La firma de un tándem puede variar entre lotes. La referencia debe representar al conjugado usado en la muestra."
+      ],
+      [
+        "¿Qué condición conviene exigir a un control monocolor para compensación?",
+        "Una señal positiva tan o más brillante como la muestra y dentro del rango lineal",
+        "Una señal positiva deliberadamente más débil que en la muestra",
+        "Una población negativa con más autofluorescencia que la positiva",
+        "Una señal positiva saturada para mejorar su detección",
+        "Una referencia brillante y sin saturación permite medir el spillover con precisión."
+      ],
+      [
+        "¿Cuál es el objetivo principal de un control sin teñir?",
+        "Determinar autofluorescencia basal",
+        "Medir compensación",
+        "Identificar células muertas",
+        "Calibrar láseres",
+        ""
+      ],
+      [
+        "¿Para qué se utiliza un control FMO (Fluorescence Minus One)?",
+        "Definir límites de positividad en poblaciones difíciles",
+        "Verificar viabilidad celular",
+        "Calibrar PMT",
+        "Medir autofluorescencia",
+        ""
+      ],
+      [
+        "¿Qué contiene un control FMO?",
+        "Todos los anticuerpos excepto uno",
+        "Solo isotipo control",
+        "Ningún fluorocromo",
+        "Solo células viables",
+        ""
+      ],
+      [
+        "¿Para qué se emplea un control isotipo?",
+        "Evaluar unión inespecífica de anticuerpos",
+        "Corregir spillover",
+        "Medir tamaño celular",
+        "Ajustar voltajes",
+        ""
+      ],
+      [
+        "¿Cuál es el propósito de un control de viabilidad?",
+        "Identificar células vivas y muertas",
+        "Medir autofluorescencia",
+        "Compensar fluorocromos",
+        "Clasificar linfocitos",
+        ""
+      ],
+      [
+        "¿Qué control es indispensable para construir una matriz de compensación?",
+        "Single stain control",
+        "FMO",
+        "Control isotipo",
+        "Muestra sin teñir",
+        ""
+      ],
+      [
+        "¿Cuál es la ventaja principal de utilizar beads para compensación?",
+        "Presentan señales uniformes y reproducibles",
+        "Son más económicas",
+        "Eliminan la necesidad de fluorocromos",
+        "No requieren láseres",
+        ""
+      ],
+      [
+        "¿Qué fenómeno busca corregir la compensación?",
+        "Spillover espectral",
+        "Autofluorescencia",
+        "Agregados celulares",
+        "Muerte celular",
+        ""
+      ],
+      [
+        "¿Cuál de los siguientes controles ayuda más a fijar gates de poblaciones raras?",
+        "FMO",
+        "Single stain",
+        "Beads QC",
+        "Control de volumen",
+        ""
+      ],
+      [
+        "¿Qué sucede si no se realiza una compensación adecuada?",
+        "Las poblaciones pueden distribuirse incorrectamente entre canales",
+        "Los eventos desaparecen",
+        "La muestra se degrada",
+        "Se pierde FSC",
+        ""
+      ]
+    ]
+  },
+  {
+    "name": "Paneles",
+    "lines": [
+      "Paneles"
+    ],
+    "color": "#86c9f0",
+    "dark": "#65a9d5",
+    "ink": "#082a4c",
+    "dot": "#367daf",
+    "questions": [
+      [
+        "¿Qué asignación suele ayudar a detectar un antígeno con baja expresión?",
+        "Un fluorocromo brillante con bajo spread sobre el marcador de interés",
+        "El fluorocromo más tenue del panel",
+        "El fluorocromo del marcador más abundante que se coexpresa",
+        "Cualquier fluorocromo con el pico de emisión más largo",
+        "Un fluorocromo brillante favorece la separación de señales débiles. Revisa también el spread de los demás marcadores coexpresados."
+      ],
+      [
+        "¿Para qué titulas un anticuerpo conjugado?",
+        "Para encontrar la cantidad que separa bien positivos y negativos",
+        "Para calcular la compensación de todos los fluorocromos",
+        "Para modificar el espectro de emisión del fluorocromo",
+        "Para definir las coordenadas de FSC y SSC",
+        "La titulación compara cantidades de anticuerpo en las condiciones del ensayo y permite elegir la que ofrece buena resolución."
+      ],
+      [
+        "Dos marcadores se coexpresan. Uno es muy brillante y el otro tenue. ¿Qué dato ayuda a proteger la resolución del tenue?",
+        "El spread del fluorocromo brillante sobre el del marcador tenue",
+        "El porcentaje de positivos del marcador brillante en una tinción individual",
+        "El número de eventos registrados en el control sin teñir",
+        "La distancia entre ambos picos de emisión, tomada por sí sola",
+        "El spread que introduce la señal brillante puede ensanchar la población negativa en el parámetro del marcador tenue."
+      ],
+      [
+        "¿Qué compara el índice de tinción (stain index)?",
+        "La separación entre positivos y negativos en relación con el ancho de los negativos",
+        "La frecuencia de positivos comparada con la de negativos",
+        "La intensidad media del positivo dividida por su frecuencia",
+        "La intensidad de dos positivos en canales distintos",
+        "El índice incorpora la distancia entre las medianas positiva y negativa y la dispersión de la población negativa."
+      ],
+      [
+        "¿Qué es un panel multiparamétrico?",
+        "Un grupo de anticuerpos conjugados utilizados simultáneamente",
+        "Un conjunto de muestras",
+        "Una matriz de compensación",
+        "Un sistema de adquisición",
+        ""
+      ],
+      [
+        "¿Cuál es un principio clave en el diseño de paneles?",
+        "Asignar fluorocromos brillantes a marcadores de baja expresión",
+        "Usar fluorocromos indistintamente",
+        "Evitar marcadores de alta expresión",
+        "Utilizar un solo láser",
+        ""
+      ],
+      [
+        "¿Qué se entiende por índice de tinción de un fluorocromo?",
+        "Capacidad para distinguir positivos y negativos",
+        "Cantidad de anticuerpo agregado",
+        "Potencia del láser",
+        "Tamaño molecular",
+        ""
+      ],
+      [
+        "¿Cuál suele ser un marcador altamente expresado en linfocitos T?",
+        "CD3",
+        "PD-1",
+        "CD69",
+        "Ki-67",
+        ""
+      ],
+      [
+        "¿Qué problema puede surgir si dos marcadores coexpresados utilizan fluorocromos con alto spillover mutuo?",
+        "Dificulta la discriminación de poblaciones",
+        "Mejora la resolución",
+        "Reduce el costo del panel",
+        "Aumenta la viabilidad",
+        ""
+      ],
+      [
+        "¿Qué herramienta suele emplearse para optimizar paneles complejos?",
+        "Spectrum Viewer BD",
+        "Hematoxilina",
+        "Microscopía electrónica",
+        "PCR cuantitativa",
+        ""
+      ],
+      [
+        "¿Cuál es una ventaja de los fluorocromos Real Dyes?",
+        "Alta resolución y brillo",
+        "No requieren láser",
+        "No generan spillover",
+        "Solo espectral",
+        ""
+      ],
+      [
+        "¿Qué marcador suele incluirse para excluir leucocitos de análisis tumorales?",
+        "CD45",
+        "CD19",
+        "CD56",
+        "CD25",
+        ""
+      ],
+      [
+        "¿Cuál es una consecuencia de un mal diseño de panel?",
+        "Pérdida de capacidad para distinguir poblaciones celulares",
+        "Mayor sensibilidad",
+        "Menor autofluorescencia",
+        "Peor compensación",
+        ""
+      ]
+    ]
+  },
+  {
+    "name": "Citometría espectral",
+    "lines": [
+      "Citometría",
+      "espectral"
+    ],
+    "color": "#146eb3",
+    "dark": "#0b548f",
+    "questions": [
+      [
+        "¿Qué hace el unmixing espectral?",
+        "Estima la contribución de cada fluorocromo usando sus firmas de referencia",
+        "Separa físicamente las células en tubos",
+        "Aumenta la potencia de los láseres",
+        "Define automáticamente todos los gates",
+        "El unmixing estima cuánto aporta cada firma de referencia a la señal combinada registrada por los detectores."
+      ],
+      [
+        "¿Qué dato aprovecha la citometría espectral para distinguir fluorocromos?",
+        "El patrón de señal a través de múltiples detectores",
+        "Solo la longitud de onda del pico de emisión",
+        "Solo el canal que recibe la señal más intensa",
+        "El ancho del pulso de dispersión frontal",
+        "La firma espectral reúne la señal que un fluorocromo genera en el conjunto de detectores."
+      ],
+      [
+        "Dos fluorocromos tienen firmas espectrales muy similares. ¿Qué problema puede aparecer aunque el unmixing sea correcto?",
+        "Mayor spread y menor resolución de poblaciones débiles",
+        "Mayor separación automática entre positivos y negativos",
+        "Supresión total de la autofluorescencia",
+        "Cambio del perfil de FSC de la muestra",
+        "El unmixing puede separar contribuciones promedio, pero la similitud de las firmas puede amplificar la variabilidad y dificultar distinguir poblaciones débiles."
+      ],
+      [
+        "¿Qué referencia es apropiada para modelar la autofluorescencia de una población en un análisis espectral?",
+        "Células sin teñir representativas de esa población, procesadas en condiciones equivalentes",
+        "Microesferas de calibración sin teñir",
+        "Células teñidas con el fluorocromo más brillante del panel",
+        "Un FMO de un tipo celular diferente",
+        "La autofluorescencia depende del tipo celular y del procesamiento. Una referencia representativa ayuda a modelar su firma."
+      ],
+      [
+        "¿Cuál es la principal diferencia entre citometría convencional y espectral?",
+        "Detección del espectro completo de emisión",
+        "Uso de anticuerpos distintos",
+        "Microscopía integrada",
+        "Solo células vivas",
+        ""
+      ],
+      [
+        "¿Qué algoritmo es fundamental en citometría espectral?",
+        "Unmixing espectral",
+        "Clustering jerárquico",
+        "PCR lineal",
+        "t-test",
+        ""
+      ],
+      [
+        "¿Qué componente adicional suele incorporarse en equipos espectrales?",
+        "Detectores distribuidos a lo largo del espectro",
+        "Centrífuga integrada",
+        "Cámara de fluorescencia",
+        "Citospin automático",
+        ""
+      ],
+      [
+        "¿Qué ventaja ofrece la citometría espectral para paneles complejos?",
+        "Mayor número de parámetros simultáneos",
+        "No requiere compensar",
+        "Menos anticuerpos",
+        "Sin controles de simple marca",
+        ""
+      ],
+      [
+        "¿Qué papel juega la autofluorescencia en el análisis espectral?",
+        "Puede modelarse y separarse matemáticamente",
+        "No puede evaluarse",
+        "Se elimina físicamente",
+        "Impide el análisis",
+        ""
+      ],
+      [
+        "¿Qué ocurre si las referencias espectrales son incorrectas?",
+        "El unmixing será erróneo",
+        "La muestra se degrada",
+        "Se pierde FSC",
+        "Aumenta viabilidad",
+        ""
+      ],
+      [
+        "¿Cuál de estos equipos es un ejemplo de citómetro espectral?",
+        "FACSDiscover A7",
+        "FACSCantoII",
+        "FACSCalibur",
+        "FACSLyric",
+        ""
+      ],
+      [
+        "¿Qué ventaja tienen fluorocromos con perfiles espectrales distintos?",
+        "Facilitan la separación computacional",
+        "Requieren menos anticuerpo",
+        "Reducen FSC",
+        "Aumentan tamaño celular",
+        ""
+      ],
+      [
+        "¿Cuál es uno de los principales desafíos de la citometría espectral?",
+        "Correcta generación de controles de referencia/single color",
+        "Menor potencia computacional",
+        "Menor complejidad",
+        "Un láser",
+        ""
+      ]
+    ]
+  },
+  {
+    "name": "Gating y análisis",
+    "lines": [
+      "Gating",
+      "y análisis"
+    ],
+    "color": "#d9effb",
+    "dark": "#b8dbef",
+    "ink": "#082a4c",
+    "dot": "#6598bd",
+    "questions": [
+      [
+        "¿Qué es un gate?",
+        "Una región seleccionada para analizar una población específica",
+        "Un láser secundario",
+        "Un detector óptico",
+        "Un fluorocromo",
+        ""
+      ],
+      [
+        "¿Cuál suele ser el primer gate aplicado?",
+        "Todos los anteriores",
+        "Singlets",
+        "Células vivas",
+        "FSC vs SSC para seleccionar células",
+        ""
+      ],
+      [
+        "¿Qué estrategia identifica dobletes?",
+        "FSC-A versus FSC-H",
+        "CD4 versus CD8",
+        "SSC versus CD45",
+        "PE versus APC",
+        ""
+      ],
+      [
+        "¿Por qué se excluyen células muertas?",
+        "Pueden generar unión inespecífica y artefactos",
+        "Reducen eventos",
+        "Disminuyen FSC",
+        "Aumentan compensación",
+        ""
+      ],
+      [
+        "¿Qué método permite reducir la dimensionalidad de datos complejos?",
+        "UMAP",
+        "ELISA",
+        "Western Blot",
+        "Clustering",
+        ""
+      ],
+      [
+        "¿Qué herramienta es ampliamente utilizada para clustering no supervisado?",
+        "FlowSOM",
+        "BLAST",
+        "ClustalW",
+        "Primer3",
+        ""
+      ],
+      [
+        "¿Qué analiza una gráfica de densidad?",
+        "Distribución de eventos en un parámetro",
+        "Concentración de anticuerpo",
+        "Viabilidad",
+        "Título de anticuerpo",
+        ""
+      ],
+      [
+        "¿Qué representa la MFI?",
+        "Intensidad promedio de fluorescencia",
+        "Número total celular",
+        "Viabilidad",
+        "Porcentaje de dobletes",
+        ""
+      ],
+      [
+        "¿Cuál es una ventaja del análisis automatizado?",
+        "Reduce sesgos del gating manual",
+        "Elimina controles",
+        "Reemplaza anticuerpos",
+        "Reduce adquisición",
+        ""
+      ],
+      [
+        "¿Qué debe preceder al análisis de biomarcadores?",
+        "Control de calidad y gating adecuado",
+        "PCR",
+        "Cultivo celular",
+        "Microscopía electrónica",
+        ""
+      ],
+      [
+        "¿Qué gráfico revisarías primero si sospechas que la señal deriva durante la adquisición?",
+        "Una señal de dispersión o fluorescencia frente al tiempo",
+        "Un histograma de fluorescencia de toda la muestra",
+        "Un gráfico FSC-A frente a FSC-H",
+        "El porcentaje final de células positivas",
+        "Graficar la señal contra el tiempo permite localizar tramos con interrupciones o deriva y decidir si requieren revisión."
+      ],
+      [
+        "Obtienes 200 eventos CD4+ entre 1.000 CD3+ y 5.000 singletes. ¿Qué porcentaje de la población CD3+ es CD4+?",
+        "20 %",
+        "4 %",
+        "5 %",
+        "25 %",
+        "El gate padre especificado es CD3+. Divide 200 por 1.000 y multiplica por 100."
+      ],
+      [
+        "Con un gating comparable, la misma población poco frecuente aparece con 25 eventos en un tubo y 100 en otro. ¿Qué cambia para la estimación del segundo?",
+        "El error relativo de conteo baja aproximadamente a la mitad",
+        "El error relativo de conteo sube al doble",
+        "El error relativo baja a un cuarto",
+        "El error relativo queda igual porque la población es la misma",
+        "Con un modelo de Poisson, la variación relativa de conteo se aproxima a 1/√n. Pasa de 20 % con 25 eventos a 10 % con 100."
+      ]
+    ]
+  },
+  {
+    "name": "Tecnología",
+    "lines": [
+      "Tecnología"
+    ],
+    "color": "#345b80",
+    "dark": "#284766",
+    "questions": [
+      [
+        "¿Cuál de estos equipos de la familia BD FACSDiscover™ es un separador celular?",
+        "BD FACSDiscover™ S8",
+        "BD FACSDiscover™ A8",
+        "BD FACSDiscover™ A7",
+        "BD FACSLyric™",
+        "El S8 es el separador celular de la familia FACSDiscover™. Los modelos A8 y A7 son analizadores."
+      ],
+      [
+        "¿Qué información agrega BD CellView™ al análisis en los equipos que la incorporan?",
+        "Imágenes de células individuales",
+        "Secuencias de ADN de células individuales",
+        "Concentraciones de proteínas secretadas",
+        "Od de la muestra medida en una placa",
+        "BD CellView™ añade imágenes de células individuales a los datos citométricos."
+      ],
+      [
+        "Cuál es el último Citómetro espectral Lanzado de Waters",
+        "BD FACSDiscover™ A7",
+        "BD FACSDiscover™ A8",
+        "BD FACSDiscover™ S8",
+        "BD FACSLyric™",
+        ""
+      ],
+      [
+        "¿Qué determina principalmente la sensibilidad de detección?",
+        "Detectores y configuración óptica",
+        "Color del tubo",
+        "Temperatura",
+        "Volumen",
+        ""
+      ],
+      [
+        "¿Qué significa QC en citometría?",
+        "Quality Control",
+        "Quantum Cytometry",
+        "Quantitative Compensation",
+        "Quality Counting",
+        ""
+      ],
+      [
+        "¿Qué se evalúa durante el QC diario?",
+        "Rendimiento y estabilidad instrumental",
+        "Muestras pendientes",
+        "Concentración anticuerpos",
+        "Expresión génica",
+        ""
+      ],
+      [
+        "¿Qué parámetro suele monitorearse con beads de QC?",
+        "CV de fluorescencia",
+        "Secuencia genética",
+        "Viabilidad",
+        "Concentración ADN",
+        ""
+      ],
+      [
+        "¿Qué ventaja tienen los detectores APD frente a PMT tradicionales?",
+        "Son más compactos",
+        "Menor sensibilidad",
+        "No requieren láseres",
+        "Eliminan compensación",
+        ""
+      ],
+      [
+        "¿Cuál es una función de los filtros ópticos?",
+        "Seleccionar rangos específicos de emisión",
+        "Amplificar células",
+        "Fijar muestras",
+        "Eliminar autofluorescencia",
+        ""
+      ],
+      [
+        "¿Qué característica tiene un sorter comparado con un analizador convencional?",
+        "Puede aislar poblaciones celulares específicas",
+        "Usa menos láseres",
+        "No requiere fluorocromos",
+        "Solo sangre total",
+        ""
+      ],
+      [
+        "¿Cuál es el principal objetivo del mantenimiento preventivo?",
+        "Garantizar desempeño reproducible y evitar fallas",
+        "Aumentar fluorocromos",
+        "Reducir FSC",
+        "Incrementar autofluorescencia",
+        ""
+      ]
+    ]
+  }
+];
+
+const element = id => document.getElementById(id);
+const wheel = element("wheel");
+const spinButton = element("spin");
+const nextButton = element("next");
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const roundSize = 5;
+const pointsPerAnswer = 100;
+const scoresKey = "waters-citometria-record-v2";
+let record = 0;
+try {
+  const saved = Number(localStorage.getItem(scoresKey));
+  if (Number.isInteger(saved) && saved >= 0 && saved <= 500) record = saved;
+} catch {}
+let phase = "ready";
+let rotation = 0;
+let questionData;
+let round = [];
+let results = [];
+const questionDecks = new Map();
+const slice = 360 / topics.length;
+
+function drawWheel() {
+  const ctx = wheel.getContext("2d");
+  const center = wheel.width / 2;
+  const radius = center - 14;
+  const toRad = degrees => degrees * Math.PI / 180;
+  ctx.clearRect(0,0,wheel.width,wheel.height);
+  topics.forEach((topic, index) => {
+    const middle = index * slice - 90;
+    const angle = toRad(middle);
+    const gradient = ctx.createRadialGradient(center,center,35,center,center,radius);
+    gradient.addColorStop(0,topic.dark);
+    gradient.addColorStop(1,topic.color);
+    ctx.beginPath();
+    ctx.moveTo(center,center);
+    ctx.arc(center,center,radius,toRad(middle-slice/2),toRad(middle+slice/2));
+    ctx.closePath();
+    ctx.fillStyle = gradient;
+    ctx.fill();
+    ctx.strokeStyle = "#f4f9ff";
+    ctx.lineWidth = 5;
+    ctx.stroke();
+    ctx.save();
+    ctx.translate(center + Math.cos(angle)*337,center + Math.sin(angle)*337);
+    ctx.rotate(toRad(index > 1 && index < 5 ? index * slice - 180 : index * slice));
+    ctx.fillStyle = topic.ink ?? "#ffffff";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.font = "750 34px system-ui, sans-serif";
+    topic.lines.forEach((line, lineIndex) => ctx.fillText(line,0,(lineIndex - (topic.lines.length-1)/2)*39));
+    ctx.restore();
+  });
+  ctx.beginPath();
+  ctx.arc(center,center,radius,0,2*Math.PI);
+  ctx.strokeStyle = "#ffffff";
+  ctx.lineWidth = 11;
+  ctx.stroke();
+}
+
+function shuffle(items) {
+  const copy = [...items];
+  for (let index = copy.length-1; index > 0; index--) {
+    const other = Math.floor(Math.random() * (index+1));
+    [copy[index],copy[other]] = [copy[other],copy[index]];
+  }
+  return copy;
+}
+
+function newRound() {
+  round = shuffle(topics.map((_,index) => index)).slice(0,roundSize);
+  results = [];
+  questionData = undefined;
+  phase = "ready";
+  element("intro").hidden = false;
+  element("question-view").hidden = true;
+  element("result").hidden = true;
+  element("feedback").hidden = true;
+  nextButton.hidden = true;
+  wheel.style.transition = "none";
+  wheel.style.transform = "rotate(0deg)";
+  rotation = 0;
+  element("wheel-caption").textContent = "6 categorías · 5 preguntas por ronda";
+  renderStatus();
+}
+
+function renderStatus() {
+  const points = results.filter(Boolean).length * pointsPerAnswer;
+  const position = phase === "spinning" || phase === "question" ? results.length+1 : results.length;
+  element("points").textContent = points;
+  element("round-progress").textContent = position + " / " + roundSize;
+  element("best").textContent = record;
+  element("mode").textContent = "78 preguntas · 6 categorías";
+  [...element("progress").children].forEach((mark,index) => {
+    mark.className = index < results.length ? (results[index] ? "good" : "bad") : index === position-1 ? "current" : "";
+  });
+  spinButton.disabled = phase !== "ready" && phase !== "between";
+  spinButton.textContent = {ready:"Girar la ruleta",spinning:"Girando…",question:"Elige una respuesta",answered:"Respuesta registrada",between:"Girar de nuevo",complete:"Ronda completada"}[phase];
+  element("reset").disabled = phase === "spinning" || phase === "ready";
+}
+
+function focusQuestion(target) {
+  target.focus({preventScroll:true});
+  if (matchMedia("(max-width: 740px)").matches) {
+    target.scrollIntoView({block:"nearest",behavior:reducedMotion.matches?"auto":"smooth"});
+  }
+}
+
+function showQuestion(topic, item) {
+  phase = "question";
+  const [question, answer, optionB, optionC, optionD, explanation] = item;
+  questionData = {answer,explanation};
+  element("intro").hidden = true;
+  element("result").hidden = true;
+  element("question-view").hidden = false;
+  const topicTag = element("topic");
+  const dot = document.createElement("i");
+  dot.className = "dot";
+  dot.setAttribute("aria-hidden","true");
+  dot.style.setProperty("--topic",topic.dot ?? topic.color);
+  topicTag.replaceChildren(dot,topic.name);
+  element("question").textContent = question;
+  element("feedback").hidden = true;
+  nextButton.hidden = true;
+  const choices = element("choices");
+  choices.replaceChildren();
+  shuffle([answer, optionB, optionC, optionD]).forEach((option,index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "choice";
+    const letter = document.createElement("span");
+    letter.className = "letter";
+    letter.textContent = "ABCD"[index];
+    button.append(letter,option);
+    button.dataset.answer = option;
+    button.addEventListener("click",() => answerQuestion(button));
+    choices.append(button);
+  });
+  element("wheel-caption").textContent = "Categoría: " + topic.name;
+  renderStatus();
+  focusQuestion(element("question"));
+}
+
+function spin() {
+  if (phase !== "ready" && phase !== "between") return;
+  const topicIndex = round[results.length];
+  const topic = topics[topicIndex];
+  let deck = questionDecks.get(topic.name);
+  if (!deck || deck.length === 0) {
+    deck = shuffle(topic.questions.map((_,index)=>index));
+    questionDecks.set(topic.name,deck);
+  }
+  const item = topic.questions[deck.pop()];
+  phase = "spinning";
+  element("wheel-caption").textContent = "La ruleta está eligiendo una categoría…";
+  renderStatus();
+  const offset = Math.random()*26-13;
+  const stop = (360 - topicIndex*slice + offset + 360) % 360;
+  rotation += 1440 + ((stop - rotation%360 + 360)%360);
+  const duration = reducedMotion.matches ? 0 : 1750;
+  wheel.style.transition = duration ? "transform 1750ms cubic-bezier(.15,.64,.19,1)" : "none";
+  wheel.style.transform = "rotate(" + rotation + "deg)";
+  window.setTimeout(() => showQuestion(topic,item),duration);
+}
+
+function answerQuestion(selected) {
+  if (phase !== "question") return;
+  const correct = selected.dataset.answer === questionData.answer;
+  results.push(correct);
+  phase = "answered";
+  for (const button of element("choices").children) {
+    button.disabled = true;
+    if (button.dataset.answer === questionData.answer) {
+      button.classList.add("good");
+      button.setAttribute("aria-label",button.textContent + " · Respuesta correcta");
+    } else if (button === selected) {
+      button.classList.add("bad");
+      button.setAttribute("aria-label",button.textContent + " · Tu respuesta, incorrecta");
+    }
+  }
+  const feedback = element("feedback");
+  feedback.className = "feedback " + (correct ? "good" : "bad");
+  element("feedback-title").textContent = correct ? "¡Correcto! +100 puntos" : "Respuesta incorrecta";
+  element("feedback-text").textContent = (correct ? "Respuesta correcta: " : "Respuesta correcta: ") + questionData.answer + "." + (questionData.explanation ? " " + questionData.explanation : "");
+  feedback.hidden = false;
+  nextButton.textContent = results.length === roundSize ? "Ver resultado" : "Siguiente giro";
+  nextButton.hidden = false;
+  renderStatus();
+  nextButton.focus({preventScroll:true});
+}
+
+function showResult() {
+  const hits = results.filter(Boolean).length;
+  const points = hits * pointsPerAnswer;
+  const isRecord = points > record;
+  if (isRecord) {
+    record = points;
+    try { localStorage.setItem(scoresKey,String(record)); } catch {}
+  }
+  phase = "complete";
+  element("question-view").hidden = true;
+  element("result").hidden = false;
+  element("final-score").textContent = points + " / 500 puntos";
+  element("final-copy").textContent = "Respondiste " + hits + " de 5 preguntas correctamente." + (isRecord ? " ¡Nuevo récord!" : "");
+  element("wheel-caption").textContent = "Ronda completada";
+  renderStatus();
+  focusQuestion(element("result-title"));
+}
+
+for (const topic of topics) {
+  const label = document.createElement("li");
+  const dot = document.createElement("i");
+  dot.className = "dot";
+  dot.style.setProperty("--topic",topic.dot ?? topic.color);
+  label.append(dot,topic.name);
+  element("legend").append(label);
+}
+spinButton.addEventListener("click",spin);
+nextButton.addEventListener("click",() => {
+  if (phase !== "answered") return;
+  if (results.length === roundSize) {
+    showResult();
+  } else {
+    phase = "between";
+    spin();
+  }
+});
+element("play-again").addEventListener("click",() => {
+  newRound();
+  spinButton.focus();
+});
+element("help").addEventListener("click",()=>element("help-dialog").showModal());
+element("references").addEventListener("click",()=>element("references-dialog").showModal());
+const resetDialog = element("reset-dialog");
+element("reset").addEventListener("click",() => {
+  resetDialog.returnValue = "";
+  resetDialog.showModal();
+});
+resetDialog.addEventListener("close",() => {
+  if (resetDialog.returnValue === "reset") {
+    newRound();
+    spinButton.focus();
+  }
+});
+const fullscreen = element("fullscreen");
+if (document.fullscreenEnabled && document.documentElement.requestFullscreen) {
+  fullscreen.hidden = false;
+  fullscreen.addEventListener("click",async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen();
+    } catch {
+      fullscreen.hidden = true;
+    }
+  });
+  document.addEventListener("fullscreenchange",() => fullscreen.setAttribute("aria-label",document.fullscreenElement ? "Salir de pantalla completa" : "Activar pantalla completa"));
+}
+drawWheel();
+newRound();
+</script>
+</body>
+</html>
