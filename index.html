@@ -22,6 +22,11 @@ footer{margin:13px 0 0;display:flex;align-items:center;justify-content:space-bet
 .bank-total strong{font-size:31px;line-height:1.05;letter-spacing:-.04em;color:#0056a6}
 .bank-total span{font-size:12px;font-weight:750;letter-spacing:.025em;margin-top:3px}
 @media(max-width:740px){.bank-total{align-self:flex-start;min-width:0;flex-direction:row;gap:10px;padding:8px 12px;border-radius:12px}.bank-total strong{font-size:22px}.bank-total span{margin:0}}
+.category-chooser{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 14px;min-width:245px;flex:1 1 245px;max-width:345px}
+.category-chooser label{display:block;font-size:13px;font-weight:800;margin-bottom:7px;color:var(--navy)}
+.category-chooser select{width:100%;background:#f5f9ff;border:1px solid #bfd5e9;border-radius:9px;padding:10px;color:var(--navy);font:inherit;font-size:14px;font-weight:650}
+.category-chooser p{font-size:11px;color:var(--muted);margin:7px 0 0}
+.hero{flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -31,7 +36,8 @@ footer{margin:13px 0 0;display:flex;align-items:center;justify-content:space-bet
 </div></header>
 <main class="wrap">
 <section class="hero" aria-labelledby="title">
-<div><p class="eyebrow">Desafío de citometría de flujo</p><h1 id="title">Gira y demuestra</h1><p class="hero-copy">La ruleta elige el tema. Tú eliges la respuesta.</p></div>
+<div><p class="eyebrow">Desafío de citometría de flujo</p><h1 id="title">Gira y demuestra</h1><p class="hero-copy">Elige tu tema y completa sus 5 preguntas.</p></div>
+<div class="category-chooser"><label for="category-select">Elige tu categoría</label><select id="category-select"><option value="">Seleccionar categoría…</option></select><p>Contestarás 5 preguntas de la misma categoría, sin repetirlas en esa ronda.</p></div>
 <div class="bank-total"><strong>78</strong><span>preguntas disponibles</span></div>
 </section>
 <section class="game" aria-label="Juego">
@@ -53,7 +59,7 @@ footer{margin:13px 0 0;display:flex;align-items:center;justify-content:space-bet
 <div class="prompt" id="prompt">
 <section id="intro" class="intro">
 <div class="signal" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
-<h2>¿Listo para el desafío?</h2><p>Gira para jugar. Cada acierto vale 100 puntos.</p>
+<h2>¿Listo para el desafío?</h2><p>Elige una categoría y contesta 5 preguntas de ese tema. Cada acierto vale 100 puntos.</p>
 <ul class="legend" id="legend" aria-label="Categorías"></ul>
 </section>
 <section id="question-view" hidden>
@@ -74,7 +80,7 @@ footer{margin:13px 0 0;display:flex;align-items:center;justify-content:space-bet
 </main>
 <dialog id="help-dialog" aria-labelledby="help-title"><form method="dialog">
 <h2 id="help-title">Cómo jugar</h2>
-<ol><li>Gira la ruleta para obtener una de las seis categorías.</li><li>Lee la pregunta y elige una de las cuatro opciones.</li><li>Revisa la respuesta correcta y sigue hasta completar cinco preguntas.</li></ol>
+<ol><li>Elige una de las seis categorías antes de comenzar.</li><li>Lee la pregunta y elige una de las cuatro opciones.</li><li>Revisa la respuesta correcta y sigue hasta completar cinco preguntas del mismo tema.</li></ol>
 <p>El banco incluye 78 preguntas obtenidas del Excel, con opciones en orden aleatorio. Las preguntas no se repiten hasta recorrer las disponibles de cada categoría durante la sesión. Cada acierto suma 100 puntos; el récord queda guardado en este navegador.</p>
 <button class="primary" value="close">Volver al juego</button>
 </form></dialog>
@@ -794,6 +800,24 @@ const nextButton = element("next");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const roundSize = 5;
 const pointsPerAnswer = 100;
+const normalizeCategory = value => value.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const categorySelect = element("category-select");
+for (const topic of topics) {
+  const option = document.createElement("option");
+  option.value = normalizeCategory(topic.name);
+  option.textContent = topic.name + " (" + topic.questions.length + " preguntas)";
+  categorySelect.append(option);
+}
+const fromUrl = new URLSearchParams(location.search).get("categoria");
+if ([...categorySelect.options].some(option => option.value === fromUrl)) categorySelect.value = fromUrl;
+const selectedCategoryIndex = () => topics.findIndex(topic => normalizeCategory(topic.name) === categorySelect.value);
+categorySelect.addEventListener("change", () => {
+  const url = new URL(location.href);
+  if (categorySelect.value) url.searchParams.set("categoria",categorySelect.value);
+  else url.searchParams.delete("categoria");
+  history.replaceState(null,"",url);
+  newRound();
+});
 const scoresKey = "waters-citometria-record-v2";
 let record = 0;
 try {
@@ -856,7 +880,8 @@ function shuffle(items) {
 }
 
 function newRound() {
-  round = shuffle(topics.map((_,index) => index)).slice(0,roundSize);
+  const selected = selectedCategoryIndex();
+  round = selected < 0 ? [] : Array(roundSize).fill(selected);
   results = [];
   questionData = undefined;
   phase = "ready";
@@ -868,7 +893,7 @@ function newRound() {
   wheel.style.transition = "none";
   wheel.style.transform = "rotate(0deg)";
   rotation = 0;
-  element("wheel-caption").textContent = "6 categorías · 5 preguntas por ronda";
+  element("wheel-caption").textContent = selectedCategoryIndex() < 0 ? "Elige una categoría para comenzar" : topics[selectedCategoryIndex()].name + " · 5 preguntas de la misma categoría";
   renderStatus();
 }
 
@@ -878,12 +903,13 @@ function renderStatus() {
   element("points").textContent = points;
   element("round-progress").textContent = position + " / " + roundSize;
   element("best").textContent = record;
-  element("mode").textContent = "78 preguntas · 6 categorías";
+  element("mode").textContent = selectedCategoryIndex() < 0 ? "Elige una de las 6 categorías" : topics[selectedCategoryIndex()].questions.length + " preguntas en " + topics[selectedCategoryIndex()].name;
   [...element("progress").children].forEach((mark,index) => {
     mark.className = index < results.length ? (results[index] ? "good" : "bad") : index === position-1 ? "current" : "";
   });
-  spinButton.disabled = phase !== "ready" && phase !== "between";
-  spinButton.textContent = {ready:"Girar la ruleta",spinning:"Girando…",question:"Elige una respuesta",answered:"Respuesta registrada",between:"Girar de nuevo",complete:"Ronda completada"}[phase];
+  spinButton.disabled = selectedCategoryIndex() < 0 || (phase !== "ready" && phase !== "between");
+  categorySelect.disabled = !["ready","complete"].includes(phase);
+  spinButton.textContent = {ready:"Comenzar desafío",spinning:"Preparando…",question:"Elige una respuesta",answered:"Respuesta registrada",between:"Siguiente pregunta",complete:"Ronda completada"}[phase];
   element("reset").disabled = phase === "spinning" || phase === "ready";
 }
 
@@ -930,7 +956,7 @@ function showQuestion(topic, item) {
 }
 
 function spin() {
-  if (phase !== "ready" && phase !== "between") return;
+  if ((phase !== "ready" && phase !== "between") || selectedCategoryIndex() < 0) return;
   const topicIndex = round[results.length];
   const topic = topics[topicIndex];
   let deck = questionDecks.get(topic.name);
@@ -940,7 +966,7 @@ function spin() {
   }
   const item = topic.questions[deck.pop()];
   phase = "spinning";
-  element("wheel-caption").textContent = "La ruleta está eligiendo una categoría…";
+  element("wheel-caption").textContent = "Preparando pregunta de " + topic.name + "…";
   renderStatus();
   const offset = Math.random()*26-13;
   const stop = (360 - topicIndex*slice + offset + 360) % 360;
@@ -971,7 +997,7 @@ function answerQuestion(selected) {
   element("feedback-title").textContent = correct ? "¡Correcto! +100 puntos" : "Respuesta incorrecta";
   element("feedback-text").textContent = (correct ? "Respuesta correcta: " : "Respuesta correcta: ") + questionData.answer + "." + (questionData.explanation ? " " + questionData.explanation : "");
   feedback.hidden = false;
-  nextButton.textContent = results.length === roundSize ? "Ver resultado" : "Siguiente giro";
+  nextButton.textContent = results.length === roundSize ? "Ver resultado" : "Siguiente pregunta";
   nextButton.hidden = false;
   renderStatus();
   nextButton.focus({preventScroll:true});
