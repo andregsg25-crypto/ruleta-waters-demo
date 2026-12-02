@@ -27,6 +27,17 @@ footer{margin:13px 0 0;display:flex;align-items:center;justify-content:space-bet
 .category-chooser select{width:100%;background:#f5f9ff;border:1px solid #bfd5e9;border-radius:9px;padding:10px;color:var(--navy);font:inherit;font-size:14px;font-weight:650}
 .category-chooser p{font-size:11px;color:var(--muted);margin:7px 0 0}
 .hero{flex-wrap:wrap}
+/* Pantalla de registro para la demostración local */
+.signup{padding:22px;margin:0 0 18px;max-width:620px}
+.signup h2{font-size:24px;letter-spacing:-.035em;margin-bottom:6px}
+.signup p{color:var(--muted);line-height:1.5}
+.signup form{display:grid;gap:12px}
+.signup label{display:block;font-size:13px;font-weight:700}
+.signup input[type=text],.signup input[type=email]{display:block;margin-top:5px;width:100%;padding:12px;border:1px solid #bed3e5;border-radius:10px;font:inherit;color:var(--navy)}
+.signup .consent{display:flex;gap:9px;align-items:flex-start;font-size:12px;line-height:1.45;font-weight:500}
+.signup .consent input{margin-top:3px}
+.signup .note{font-size:12px;background:#eef5fd;border-radius:10px;padding:9px}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -35,6 +46,19 @@ footer{margin:13px 0 0;display:flex;align-items:center;justify-content:space-bet
 <div class="utility"><button class="quiet" id="help" type="button">Cómo jugar</button><button class="quiet" id="fullscreen" type="button" aria-label="Activar pantalla completa" hidden>⛶</button></div>
 </div></header>
 <main class="wrap">
+<section class="signup card" id="signup-screen">
+<h2>Regístrate para participar</h2>
+<p>Completa tus datos para habilitar el desafío de Waters Biosciences.</p>
+<form id="signup-form">
+<label>Nombre y apellido<input type="text" name="nombre" autocomplete="name" maxlength="100" required></label>
+<label>Correo electrónico<input type="email" name="correo" autocomplete="email" maxlength="150" required></label>
+<label>Institución<input type="text" name="institucion" maxlength="150" required></label>
+<label class="consent"><input type="checkbox" name="consentimiento" required>Entiendo que esta versión de prueba guarda mi registro solo en este navegador y no lo envía al organizador.</label>
+<button type="submit" class="primary">Registrarme y jugar</button>
+<p class="note">Para un evento con inscripciones centralizadas se debe conectar un sistema de registro externo. No uses esta versión para recopilar contactos desde los celulares de los asistentes.</p>
+</form>
+</section>
+<div id="game-content" hidden>
 <section class="hero" aria-labelledby="title">
 <div><p class="eyebrow">Desafío de citometría de flujo</p><h1 id="title">Gira y demuestra</h1><p class="hero-copy">Elige tu tema y completa sus 5 preguntas.</p></div>
 <div class="category-chooser"><label for="category-select">Elige tu categoría</label><select id="category-select"><option value="">Seleccionar categoría…</option></select><p>Contestarás 5 preguntas de la misma categoría, sin repetirlas en esa ronda.</p></div>
@@ -77,6 +101,7 @@ footer{margin:13px 0 0;display:flex;align-items:center;justify-content:space-bet
 </div>
 </section>
 <footer><span>Waters Biosciences · Citometría de flujo</span><button id="references" class="text-link" type="button">Fuentes técnicas</button></footer>
+</div>
 </main>
 <dialog id="help-dialog" aria-labelledby="help-title"><form method="dialog">
 <h2 id="help-title">Cómo jugar</h2>
@@ -800,6 +825,25 @@ const nextButton = element("next");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const roundSize = 5;
 const pointsPerAnswer = 100;
+const signupScreen = element("signup-screen");
+const gameContent = element("game-content");
+let isRegistered = false;
+try {isRegistered = sessionStorage.getItem("waters-registrado-demo")==="1";} catch {}
+const updateSignupDisplay = () => {
+  signupScreen.hidden = isRegistered;
+  gameContent.hidden = !isRegistered;
+};
+element("signup-form").addEventListener("submit",e=>{
+  e.preventDefault();
+  if (!e.target.reportValidity())return;
+  // Registro en sesión para demostración: no se envían datos personales.
+  try {sessionStorage.setItem("waters-registrado-demo","1");}catch{}
+  isRegistered = true;
+  e.target.reset();
+  updateSignupDisplay();
+  newRound();
+});
+updateSignupDisplay();
 const normalizeCategory = value => value.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const categorySelect = element("category-select");
 for (const topic of topics) {
@@ -956,7 +1000,7 @@ function showQuestion(topic, item) {
 }
 
 function spin() {
-  if ((phase !== "ready" && phase !== "between") || selectedCategoryIndex() < 0) return;
+  if (!isRegistered || (phase !== "ready" && phase !== "between") || selectedCategoryIndex() < 0) return;
   const topicIndex = round[results.length];
   const topic = topics[topicIndex];
   let deck = questionDecks.get(topic.name);
