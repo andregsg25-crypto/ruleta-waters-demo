@@ -38,6 +38,28 @@ footer{margin:13px 0 0;display:flex;align-items:center;justify-content:space-bet
 .signup .consent input{margin-top:3px}
 .signup .note{font-size:12px;background:#eef5fd;border-radius:10px;padding:9px}
 [hidden]{display:none!important}
+/* Registro por QR y pase para sorteo final */
+.qr-head{background:#eaf3fc;border:1px solid #c8def4;border-radius:18px;padding:18px 20px;margin-bottom:20px;display:flex;gap:22px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.qr-head h2{font-size:21px;margin:0 0 6px}
+.qr-head p{font-size:13px;color:#365573;max-width:490px;margin:0 0 8px}
+.qr-head a{font-size:13px;font-weight:700}
+.qr-target,.winner-qr{display:grid;place-items:center;background:white;padding:14px;border-radius:12px;min-width:164px;min-height:164px}
+.qr-target img,.winner-qr img{display:block;max-width:200px}
+.qr-fallback{font-size:12px;overflow-wrap:anywhere;max-width:190px}
+.winner-pass{border:1px solid #95c8ff;background:#eef7ff;border-radius:15px;padding:16px;margin-top:16px;text-align:center}
+.winner-pass h3{margin:0 0 8px;font-size:20px}
+.winner-pass p{font-size:13px;line-height:1.45}
+.winner-pass .winner-qr{width:max-content;margin:8px auto}
+.admin-panel{margin:0 auto 20px;max-width:820px;padding:20px}
+.admin-panel h1{font-size:30px;letter-spacing:-.05em}
+.admin-panel p{line-height:1.5}
+.admin-controls{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}
+.admin-controls button{padding:11px 14px}
+.admin-table{width:100%;border-collapse:collapse;font-size:13px;overflow-wrap:anywhere}
+.admin-table th,.admin-table td{padding:10px 7px;text-align:left;border-bottom:1px solid #dce9f5}
+.admin-table-wrap{overflow-x:auto}
+.admin-draw{font-weight:800;font-size:21px;margin:14px 0;color:#064e86}
+@media(max-width:650px){.qr-head{flex-direction:column;align-items:stretch}.qr-target{align-self:center}.admin-panel{padding:15px}}
 </style>
 </head>
 <body>
@@ -46,6 +68,19 @@ footer{margin:13px 0 0;display:flex;align-items:center;justify-content:space-bet
 <div class="utility"><button class="quiet" id="help" type="button">Cómo jugar</button><button class="quiet" id="fullscreen" type="button" aria-label="Activar pantalla completa" hidden>⛶</button></div>
 </div></header>
 <main class="wrap">
+<section class="qr-head" aria-label="Registro con QR" id="qr-head">
+<div><h2>Participa escaneando el QR</h2><p>El enlace abre el registro de la ruleta Waters Biosciences. Inscríbete, elige una categoría y contesta cinco preguntas.</p><a id="join-link" href="#">Compartir enlace de registro</a></div>
+<div id="entry-qr" class="qr-target"><span class="qr-fallback">QR de registro</span></div>
+</section>
+<section class="admin-panel card" id="admin-panel" hidden>
+<p class="eyebrow">Control del sorteo final</p><h1>Ganadores 5/5</h1>
+<p>Escanea con la cámara de este teléfono el <strong>QR de ganador</strong> que muestra cada participante con 5/5. El enlace lo incorporará a la lista de este dispositivo. No se registra automáticamente desde otros teléfonos.</p>
+<p id="admin-status" aria-live="polite"></p>
+<div class="admin-controls"><button type="button" id="export-winners" class="primary">Exportar ganadores CSV</button><button type="button" id="draw-winner" class="quiet">Realizar sorteo final</button><button type="button" id="clear-winners" class="quiet">Vaciar lista</button></div>
+<div class="admin-draw" id="admin-draw" aria-live="polite"></div>
+<p><strong id="winner-count">0</strong> ganador(es) elegibles registrados en este dispositivo.</p>
+<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Participante</th><th>Correo</th><th>Institución</th><th>Categoría</th><th>Fecha</th></tr></thead><tbody id="winner-table"></tbody></table></div>
+</section>
 <section class="signup card" id="signup-screen">
 <h2>Regístrate para participar</h2>
 <p>Completa tus datos para habilitar el desafío de Waters Biosciences.</p>
@@ -53,9 +88,9 @@ footer{margin:13px 0 0;display:flex;align-items:center;justify-content:space-bet
 <label>Nombre y apellido<input type="text" name="nombre" autocomplete="name" maxlength="100" required></label>
 <label>Correo electrónico<input type="email" name="correo" autocomplete="email" maxlength="150" required></label>
 <label>Institución<input type="text" name="institucion" maxlength="150" required></label>
-<label class="consent"><input type="checkbox" name="consentimiento" required>Entiendo que esta versión de prueba guarda mi registro solo en este navegador y no lo envía al organizador.</label>
+<label class="consent"><input type="checkbox" name="consentimiento" required>Autorizo el uso de mis datos para participar. Si obtengo 5/5, mi pase QR contendrá mis datos para incorporarlos al sorteo al escanearlo el organizador.</label>
 <button type="submit" class="primary">Registrarme y jugar</button>
-<p class="note">Para un evento con inscripciones centralizadas se debe conectar un sistema de registro externo. No uses esta versión para recopilar contactos desde los celulares de los asistentes.</p>
+<p class="note">Importante: los registros no se envían automáticamente. Solo los ganadores cuyo pase QR sea escaneado por el organizador quedarán guardados para el sorteo final en el dispositivo que lo escaneó.</p>
 </form>
 </section>
 <div id="game-content" hidden>
@@ -94,6 +129,7 @@ footer{margin:13px 0 0;display:flex;align-items:center;justify-content:space-bet
 </section>
 <section id="result" class="result" aria-labelledby="result-title" hidden>
 <h2 id="result-title" tabindex="-1">Ronda completada</h2><b id="final-score"></b><p id="final-copy"></p>
+<div class="winner-pass" id="winner-pass" hidden><h3>🏆 Pase al sorteo final</h3><p id="pass-message">Muestra este QR al organizador para registrarte como ganador.</p><div id="pass-qr" class="winner-qr"></div><p id="pass-code" class="qr-fallback"></p></div>
 <button class="primary" id="play-again" type="button">Jugar otra ronda</button>
 </section>
 </div>
@@ -123,6 +159,7 @@ footer{margin:13px 0 0;display:flex;align-items:center;justify-content:space-bet
 <li><a href="https://ir.waters.com/News--Events/newsroom/news-details/2026/Waters-Sets-Benchmark-for-Standardized-Spectral-Flow-Cytometry-with-Commercial-Launch-of-BD-FACSDiscover-A7-Cell-Analyzer/default.aspx" target="_blank" rel="noopener noreferrer">Waters · BD FACSDiscover™ A7</a></li>
 </ul><button class="primary" value="close">Volver al juego</button>
 </form></dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 "use strict";
 const topics = [
@@ -826,9 +863,106 @@ const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const roundSize = 5;
 const pointsPerAnswer = 100;
 const signupScreen = element("signup-screen");
+const participantKey = "waters-ruleta-participant-v1";
+const localWinnersKey = "waters-ruleta-confirmados-final-v1";
+const params = new URLSearchParams(location.search);
+const adminMode = params.has("admin");
+let currentParticipant = null;
+try { currentParticipant = JSON.parse(sessionStorage.getItem(participantKey) || "null"); } catch {}
+function publicPageUrl(){
+  const url = new URL(location.href);
+  url.search = "";
+  url.hash = "";
+  return url.toString();
+}
+function renderQRCode(target,text,size=176){
+  target.replaceChildren();
+  if (typeof QRCode === "function"){
+    new QRCode(target,{text,width:size,height:size,colorDark:"#082a4c",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});
+  } else {
+    const message = document.createElement("span");
+    message.className = "qr-fallback";
+    message.textContent = "Usa este enlace: " + text;
+    target.append(message);
+  }
+}
+const entryUrl = publicPageUrl();
+element("join-link").href = entryUrl;
+renderQRCode(element("entry-qr"),entryUrl,166);
+function getLocalWinners(){
+  try {const list=JSON.parse(localStorage.getItem(localWinnersKey)||"[]");return Array.isArray(list)?list:[];}catch{return [];}
+}
+function saveLocalWinners(list){try{localStorage.setItem(localWinnersKey,JSON.stringify(list));return true;}catch{return false;}}
+function renderWinners(){
+  const list=getLocalWinners();
+  element("winner-count").textContent=list.length;
+  const body=element("winner-table");
+  body.replaceChildren();
+  for(const record of list){
+    const row=document.createElement("tr");
+    for(const value of [record.name,record.email,record.institution,record.category,new Date(record.date).toLocaleString("es-CL")]){
+      const td=document.createElement("td");td.textContent=String(value||"");row.append(td);
+    }
+    body.append(row);
+  }
+}
+function safeDecodeTicket(encoded){
+  try{
+    const normalized=encoded.replace(/-/g,"+").replace(/_/g,"/");
+    const bytes=Uint8Array.from(atob(normalized),ch=>ch.charCodeAt(0));
+    const raw=new TextDecoder().decode(bytes);
+    const r=JSON.parse(raw);
+    if(r.v!==1 || r.score!==5 || !r.name || !r.email || !r.category || !r.ticket) return null;
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.email))return null;
+    return {name:String(r.name).slice(0,100),email:String(r.email).toLowerCase().slice(0,150),institution:String(r.institution||"").slice(0,150),category:String(r.category).slice(0,100),score:5,date:r.date||new Date().toISOString(),ticket:String(r.ticket).slice(0,100)};
+  }catch{return null;}
+}
+function encodeTicket(r){
+  const bytes=new TextEncoder().encode(JSON.stringify(r));
+  let str="";for (const b of bytes)str+=String.fromCharCode(b);
+  return btoa(str).replace(/\+/g,"-").replace(/\//g,"_").replace(/=/g,"");
+}
+function addTicketFromUrl(){
+  const value=params.get("ticket");
+  if(!value)return;
+  const record=safeDecodeTicket(value);
+  if(!record) {element("admin-status").textContent="El pase escaneado no es válido.";return;}
+  const list=getLocalWinners();
+  if(list.some(x=>x.email===record.email)){
+    element("admin-status").textContent="Este correo ya figura en el sorteo. No se agregó otra vez.";
+  } else {
+    list.push(record);
+    if(saveLocalWinners(list))element("admin-status").textContent="✅ Pase registrado: "+record.name;
+    else element("admin-status").textContent="No se pudo guardar. Verifica el almacenamiento del navegador.";
+  }
+  history.replaceState(null,"",publicPageUrl()+"?admin=1");
+}
+if(adminMode){
+  element("qr-head").hidden = true;
+  element("signup-screen").hidden = true;
+  element("game-content").hidden = true;
+  element("admin-panel").hidden = false;
+  addTicketFromUrl();
+  renderWinners();
+}
+element("export-winners").addEventListener("click",()=>{
+ const list=getLocalWinners();
+ const headings=["Nombre","Correo","Institucion","Categoria","Aciertos","Fecha","Identificador"];
+ const rows=[headings,...list.map(x=>[x.name,x.email,x.institution,x.category,5,x.date,x.ticket])];
+ const data=rows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
+ const blob=new Blob(["\uFEFF"+data],{type:"text/csv;charset=utf-8"});
+ const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="waters-ganadores-sorteo-final.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),4000);
+});
+element("draw-winner").addEventListener("click",()=>{
+ const list=getLocalWinners();if(!list.length){element("admin-draw").textContent="Aún no hay ganadores registrados.";return;}
+ const bytes=new Uint32Array(1);crypto.getRandomValues(bytes);
+ const pick=list[bytes[0]%list.length];element("admin-draw").textContent="🏆 Sorteado: "+pick.name+" · "+pick.email;
+});
+element("clear-winners").addEventListener("click",()=>{
+ if(confirm("¿Eliminar TODOS los ganadores de este dispositivo? Exporta el CSV antes si necesitas conservarlos.")){saveLocalWinners([]);renderWinners();element("admin-draw").textContent="";}
+});
 const gameContent = element("game-content");
-let isRegistered = false;
-try {isRegistered = sessionStorage.getItem("waters-registrado-demo")==="1";} catch {}
+let isRegistered = !!currentParticipant && !adminMode;
 const updateSignupDisplay = () => {
   signupScreen.hidden = isRegistered;
   gameContent.hidden = !isRegistered;
@@ -836,14 +970,15 @@ const updateSignupDisplay = () => {
 element("signup-form").addEventListener("submit",e=>{
   e.preventDefault();
   if (!e.target.reportValidity())return;
-  // Registro en sesión para demostración: no se envían datos personales.
-  try {sessionStorage.setItem("waters-registrado-demo","1");}catch{}
-  isRegistered = true;
+  const data=new FormData(e.target);
+  currentParticipant={name:String(data.get("nombre")||"").trim(),email:String(data.get("correo")||"").trim().toLowerCase(),institution:String(data.get("institucion")||"").trim(),ticket:(crypto.randomUUID?crypto.randomUUID():String(Date.now())+"-"+Math.random().toString(36).slice(2))};
+  try{sessionStorage.setItem(participantKey,JSON.stringify(currentParticipant));}catch{}
+  isRegistered=true;
   e.target.reset();
   updateSignupDisplay();
   newRound();
 });
-updateSignupDisplay();
+if(!adminMode)updateSignupDisplay();
 const normalizeCategory = value => value.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const categorySelect = element("category-select");
 for (const topic of topics) {
@@ -1060,6 +1195,14 @@ function showResult() {
   element("result").hidden = false;
   element("final-score").textContent = points + " / 500 puntos";
   element("final-copy").textContent = (hits === 5 ? "🏆 ¡GANADOR! Respondiste las 5 preguntas correctamente." : "NO GANADOR. Respondiste " + hits + " de 5 preguntas correctamente.") + (isRecord ? " ¡Nuevo récord!" : "");
+  const pass=element("winner-pass");
+  pass.hidden = hits !== 5 || !currentParticipant;
+  if(!pass.hidden){
+    const record={v:1,name:currentParticipant.name,email:currentParticipant.email,institution:currentParticipant.institution,category:topics[selectedCategoryIndex()].name,score:5,date:new Date().toISOString(),ticket:currentParticipant.ticket};
+    const url=new URL(entryUrl);url.searchParams.set("admin","1");url.searchParams.set("ticket",encodeTicket(record));
+    renderQRCode(element("pass-qr"),url.toString(),210);
+    element("pass-code").textContent="Muestra este pase al encargado. Si no se puede escanear, comparte el enlace del QR con él.";
+  }
   element("wheel-caption").textContent = "Ronda completada";
   renderStatus();
   focusQuestion(element("result-title"));
